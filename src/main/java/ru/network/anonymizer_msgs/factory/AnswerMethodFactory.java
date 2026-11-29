@@ -129,6 +129,7 @@ public class AnswerMethodFactory {
                 .protectContent(false)
                 .build();
     }
+   // todo сделать для 1. стикеров (SendSticker) и кружочков (SendVideoNote).
 
     // Ваш старый метод для текста оставляем
 

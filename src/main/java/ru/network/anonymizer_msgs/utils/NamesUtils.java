@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 
+import static ru.network.anonymizer_msgs.utils.BirthDateUtils.normalizeAgeFormat;
+
 public class NamesUtils {
 
 
@@ -101,9 +103,9 @@ public class NamesUtils {
                 .map(User::getIsMan)
                 .orElse(false);
         if (isMan) {
-            return getRandom(EMOJI_SET) + getRandom(EMOJI_MAN) + "" + getRandom(MAN_NAMES);
+            return getRandom(EMOJI_MAN) + " " + getRandom(MAN_NAMES) + normalizeAgeFormat(user.getBirthDate());
         } else {
-            return getRandom(EMOJI_SET) + getRandom(EMOJI_WOMAN) + "" + getRandom(WOMAN_NAMES);
+            return getRandom(EMOJI_WOMAN) + " " + getRandom(WOMAN_NAMES) + normalizeAgeFormat(user.getBirthDate());
         }
     }
 
